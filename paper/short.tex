@@ -1,0 +1,256 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathcal E}
+\newcommand{\dd}{\,\mathrm d}
+
+\title{Detecting off-line zeta zeros with a fixed-band M\"obius energy\\[2pt]
+\large A short account of the October preprint and the November addendum}
+\author{Leonard van Hemert}
+\date{26 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We attach to the M\"obius function an energy $\E_h(Y)$, built from a smoothed
+input $h$ and a fixed Fourier band. An off-line zero $\rho=1/2+\delta+i\gamma$
+of $\zeta$ of order $m$ forces $\E_h(Y)$ to reach the size
+$Y^{2\delta}(\log Y)^{2m-2}$ infinitely often. Conversely, if $\zeta$ has no
+zeros in $\Re s>1/2+a$, then $\E_h(Y)\ll Y^{2b}$ at every endpoint, for every
+$b\in(a,1/2)$. The first statement is from the October preprint
+\cite{original}. The second is from the November addendum \cite{addendum}. Its
+zero-free input comes from the Alp\"oge--Claude proof of the Riemann hypothesis
+\cite{announcement}, and we do not reprove it. This note condenses the
+208-page preprint to the part that concerns this energy.
+\end{abstract}
+
+\section{What is proved here, and what is imported}
+
+The October preprint \cite{original} reduced RH to one estimate: the energy
+$\E_h(Y)$ must grow more slowly than every power $Y^\varepsilon$. It proved the
+matching lower bound for each off-line zero (Theorem~\ref{thm:detect}) and left
+the upper bound open. That upper bound is equivalent to RH, so the reduction did
+not make the problem smaller.
+
+On 20 November 2026, Levent Alp\"oge, working with Claude, released a formal
+proof of RH \cite{announcement,verification}. Their argument supplies a
+one-sided bound on smoothed prime-power sums. Rubinstein's interval lemma
+\cite[Part~II, \S1]{guide} turns that bound, at a fixed exponent $1/2+a$, into
+a zero-free half-plane $\Re s>1/2+a$. Theorem~\ref{thm:transfer} converts that
+half-plane into the energy bound $\E_h(Y)\ll Y^{2b}$.
+
+The imported interval lemma already gives RH when it is applied at every
+exponent, so the route through $\E_h$ is not needed for RH. What this note adds
+is the behaviour of one concrete observable at a single fixed exponent,
+uniformly in the endpoint. For readable accounts of the Alp\"oge--Claude
+argument itself, see Rubinstein's outline \cite{outline} and Banks
+\cite{banks}.
+
+\section{Setup}
+
+Fix $q>1$ and put $Q=\log q$. Let $E=L^2(\R,e^{-y/2}\dd y)$. The map
+$J_Ef(y)=e^{-y/4}f(y)$ is unitary from $E$ onto $L^2(\R)$. Write
+$T_rf(y)=f(y+r)$ for translation; then $\|T_r\|_{E\to E}=e^{r/4}$.
+
+\paragraph{The theta kernel.} Let
+\[
+ \Phi(u)=\sum_{n\ge1}\bigl(4\pi^2n^4e^{9|u|/2}-6\pi n^2e^{5|u|/2}\bigr)
+          e^{-\pi n^2e^{2|u|}} .
+\]
+It is positive, even and smooth, and it decays like
+$\exp(-\tfrac\pi2e^{2|u|})$. It is P\'olya's kernel for the Riemann
+$\Xi$-function: with $\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ and
+$\Xi(z)=\xi(1/2+iz)$,
+\begin{equation}\label{eq:polya}
+ \Xi(z)=\int_\R\Phi(u)e^{izu}\dd u\qquad(z\in\C).
+\end{equation}
+This follows from the theta transformation formula and two integrations by
+parts \cite{original}. Let $C_\Phi h=\Phi*h$. On the weighted space this
+convolution acts as a Fourier multiplier:
+\begin{equation}\label{eq:multiplier}
+ \widehat{J_EC_\Phi h}(u)=\Xi(u-i/4)\,\widehat{J_Eh}(u).
+\end{equation}
+
+\paragraph{The band and the source.} For $H>0$ let $\Pi_H$ be the orthogonal
+projection on $E$ that keeps the frequencies $|u|\le H$ of $J_Eh$. For $X\ge1$
+and $h\in E$ put
+\[
+ \mathcal U_Xh=\sum_{X/q<n\le X}\frac{\mu(n)\log(X/n)}{\sqrt n}\,
+                T_{\log(n/X)}C_\Phi h,
+ \qquad
+ \E_h(Y)=\int_1^Y\|\Pi_H\mathcal U_Xh\|_E^2\,\frac{\dd X}{X}.
+\]
+The source $\mathcal U_X$ is a finite, logarithmically weighted M\"obius window
+of translates of the smoothed input. Every shift lies in $[-Q,0]$.
+
+\section{The Mellin identity}
+
+Put
+\[
+ \mathcal A_q(z)h=\int_0^Q te^{-zt}\,T_{-t}C_\Phi h\dd t,
+ \qquad
+ G_Q(\lambda)=\int_0^Q te^{-\lambda t}\dd t .
+\]
+
+\begin{lemma}[Mellin product]\label{lem:mellin}
+The map $z\mapsto\mathcal A_q(z)$ is entire in operator norm. For $h\in E$
+and $\Re z>1/2$,
+\begin{equation}\label{eq:FB2}
+ \int_1^\infty X^{-z-1}\,\mathcal U_Xh\dd X=\frac{\mathcal A_q(z)h}{\zeta(1/2+z)},
+\end{equation}
+as an absolutely convergent Bochner integral. The numerator has the multiplier
+\begin{equation}\label{eq:FB3}
+ \widehat{J_E\mathcal A_q(z)h}(u)=\Xi(u-i/4)\,G_Q(z+1/4+iu)\,\widehat{J_Eh}(u).
+\end{equation}
+If $\Pi_Hh\ne0$, then $\Pi_H\mathcal A_q(z)h\ne0$ for every $z$.
+\end{lemma}
+
+\begin{proof}
+The term $n$ contributes exactly when $n\le X<qn$. Substitute $X=ne^t$ with
+$0\le t<Q$. The term becomes $n^{-1/2-z}\int_0^Qte^{-zt}T_{-t}C_\Phi h\dd t$,
+and the sum of the norms converges for $\Re z>1/2$. Summing over $n$ gives
+$\sum\mu(n)n^{-1/2-z}=1/\zeta(1/2+z)$, which proves \eqref{eq:FB2}. Identity
+\eqref{eq:FB3} follows from \eqref{eq:multiplier} and
+$J_ET_{-t}=e^{-t/4}T_{-t}J_E$. Both multipliers in \eqref{eq:FB3} are entire
+and not identically zero, so their real zeros are discrete. A nonzero $L^2$
+function cannot have its Fourier transform supported on a discrete set, which
+gives the last claim.
+\end{proof}
+
+\section{Detection of an off-line zero}
+
+\begin{theorem}[Detection, \cite{original}, (FB6)]\label{thm:detect}
+Let $h\in C_c^\infty(\R)$ be nonzero and $H>0$. Let
+$\rho=1/2+\delta+i\gamma$ be a zero of $\zeta$ of exact order $m$, with
+$\delta>0$. Put $z_\rho=\delta+i\gamma$ and
+$N_\rho=m!\,\Pi_H\mathcal A_q(z_\rho)h/\zeta^{(m)}(\rho)$. Then $N_\rho\ne0$ and
+\[
+ \limsup_{Y\to\infty}\frac{\E_h(Y)}{Y^{2\delta}(\log Y)^{2m-2}}
+ \ \ge\ \frac{\|N_\rho\|_E^2}{2\delta\,(2m-2)!}\ >0 .
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:mellin}, the Mellin transform
+$B(z)=\int_1^\infty X^{-z-1}\Pi_H\mathcal U_Xh\dd X$ has a pole of exact order
+$m$ at $z_\rho$, with leading Laurent coefficient $N_\rho$. Write
+$A(V)=\E_h(e^V)$ and let $M$ be the limsup. If $M=\infty$ there is nothing to
+prove. Otherwise, for each $\eta>0$ and all large $V$,
+$A(V)\le(M+\eta)e^{2\delta V}V^{2m-2}$. By Cauchy--Schwarz, this makes the
+Mellin integral converge and be holomorphic on $\Re z>\delta$, where it agrees
+with \eqref{eq:FB2}.
+
+Take $z=z_\rho+\epsilon$ with $\epsilon>0$. Cauchy--Schwarz gives
+\[
+ \|B(z_\rho+\epsilon)\|_E^2
+ \le\epsilon^{-1}\int_0^\infty e^{-(2\delta+\epsilon)v}\dd A(v).
+\]
+Integration by parts, together with the bound on $A$, shows that the right
+side is at most $O(1)+(2\delta+\epsilon)(M+\eta)(2m-2)!\,\epsilon^{-(2m-1)}$.
+The left side is $\|N_\rho\|^2\epsilon^{-2m}(1+o(1))$. Multiply by
+$\epsilon^{2m}$, let $\epsilon\downarrow0$ and then $\eta\downarrow0$. This
+gives $\|N_\rho\|_E^2\le2\delta(2m-2)!\,M$.
+\end{proof}
+
+So RH follows from $\E_h(Y)\ll_\varepsilon Y^\varepsilon$ for every
+$\varepsilon>0$. The functional equation handles zeros left of the line.
+
+\section{The upper bound from a zero-free half-plane}
+
+\begin{theorem}[Transfer, \cite{addendum}]\label{thm:transfer}
+Let $0<a<b<1/2$. If $\zeta(s)\ne0$ for $\Re s>1/2+a$, then
+$\E_h(Y)\ll_{a,b,q,H,h}Y^{2b}$ for every $Y\ge1$, with one implied constant.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: growth of $1/\zeta$.} For every $\eta>0$, uniformly for
+$1/2+b\le\sigma\le3/2$,
+\[
+ |1/\zeta(\sigma+it)|\ll_{a,b,\eta}(1+|t|)^\eta .
+\]
+For large $|t|$, take a logarithm of $\zeta$ on the disk about $2+it$ of radius
+just below $3/2-a$. On it, $\Re\log\zeta=O(\log|t|)$ because $\zeta$ grows at most polynomially on
+vertical strips, and Borel--Carath\'eodory bounds $|\log\zeta|$ by $O(\log|t|)$. Near
+the centre, the Euler product gives $O(1)$. The three-circles theorem then
+gives $O((\log|t|)^\lambda)$ with $\lambda<1$ on the circle through
+$1/2+b+it$. Exponentiating proves the bound. Bounded heights are a compact set.
+
+\emph{Step 2: decay on the line $\Re z=b$.} By \eqref{eq:FB2} the quotient
+$B(z)=\Pi_H\mathcal A_q(z)h/\zeta(1/2+z)$ continues holomorphically to
+$\Re z>a$. On the band, \eqref{eq:FB3} has the bounded factor $\Xi(u-i/4)$ and
+$G_Q(z+1/4+iu)=O((1+|\Im z|)^{-1})$ by integration by parts. With Step~1, for
+$0<\eta<1/2$,
+\[
+ \|B(\sigma+it)\|_E\ll(1+|t|)^{-1+\eta}\qquad(b\le\sigma\le1).
+\]
+So $B(b+i\,\cdot)$ is square integrable.
+
+\emph{Step 3: Plancherel.} Let $S(v)=\Pi_H\mathcal U_{e^v}h$ for $v\ge0$. On
+$\Re z=1$, $B$ is the Fourier transform of $e^{-v}S(v)$. Test against
+$\varphi\in C_c^\infty(\R)$ and move the line of integration from $\Re z=1$ to
+$\Re z=b$. The horizontal sides vanish by Step~2. Hence $e^{-bv}S(v)$ is the
+inverse Fourier transform of $B(b+it)$, and Plancherel gives
+\[
+ \int_1^\infty X^{-2b}\|\Pi_H\mathcal U_Xh\|_E^2\,\frac{\dd X}{X}
+ =\frac1{2\pi}\int_\R\|B(b+it)\|_E^2\dd t<\infty .
+\]
+On $[1,Y]$, the weight $X^{-2b}$ is at least $Y^{-2b}$. This proves the bound.
+\end{proof}
+
+\begin{corollary}
+Under the zero-free half-planes supplied by the Alp\"oge--Claude estimate
+\cite{guide}, $\E_h(Y)\ll_\varepsilon Y^\varepsilon$ for every $\varepsilon>0$.
+With Theorem~\ref{thm:detect}, this excludes every off-line zero.
+\end{corollary}
+
+\section{What the Lean formalization checks}
+
+The repository's \texttt{lean/} directory uses Lean 4.33.1 with Mathlib and
+does not import the Alp\"oge proof archive. The kernel checks the following,
+using only the standard axioms.
+\begin{itemize}
+\item Step~1 of Theorem~\ref{thm:transfer}, from the zero-free half-plane
+  alone. This includes the strip bound
+  $|\zeta(\sigma+it)|\le4(1+1/\sigma_0)(1+|t|)$ for $\sigma\ge\sigma_0>0$.
+\item The Mellin identity \eqref{eq:FB2} for the finite M\"obius window, and
+  the decay of $G_Q$.
+\item The assembled transfer \texttt{energy\_le\_of\_zeroFree}: zero-free
+  half-plane, numerator decay and Fourier identification together imply
+  $\E\le KY^{2b}$ for every endpoint.
+\end{itemize}
+Two inputs remain hypotheses in Lean: the multiplier identity
+\eqref{eq:multiplier}, which needs P\'olya's identity \eqref{eq:polya}, and
+the concrete contour shift in Step~3. The zero-free half-plane is the imported
+input.
+
+\begin{thebibliography}{9}
+\bibitem{original} L. van Hemert, \emph{Exact Zero Detection and Compact
+  Arithmetic Realizations for the Riemann Xi Function}, v1.0.0, 11 October
+  2026, \href{https://doi.org/10.5281/zenodo.23295277}{doi:10.5281/zenodo.23295277}.
+\bibitem{addendum} L. van Hemert, \emph{From a prime-power window bound to
+  fixed-band M\"obius energy}, addendum, 24 November 2026,
+  \href{https://github.com/LeonardSEO/riemann-xi-zero-detection/blob/main/paper/addendum.pdf}{paper/addendum.pdf}.
+\bibitem{announcement} L. Alp\"oge, \href{https://alpo.ge/remark.pdf}{announcement
+  of a proof of the Riemann hypothesis, found with Claude}, 20 November 2026.
+\bibitem{verification} Lean FRO and Mathlib Initiative,
+  \href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{Lean
+  verification of the Riemann Hypothesis}, 21 November 2026.
+\bibitem{guide} M. Rubinstein, \href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf}{The
+  Alp\"oge--Claude proof of the Riemann hypothesis explained for the Riemann
+  zeta function}, working draft v2, 22 November 2026, revised 9 December 2026.
+\bibitem{outline} M. Rubinstein, \href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf}{An
+  outline of the shortened proof of the Riemann Hypothesis}, v1.5.15,
+  27 November 2026, revised 11 December 2026.
+\bibitem{banks} W. D. Banks, \emph{The Alp\"oge--Claude proof of the Riemann
+  hypothesis}, \href{https://arxiv.org/abs/2612.09198}{arXiv:2612.09198}, 5 December 2026.
+\end{thebibliography}
+\end{document}

@@ -10,11 +10,15 @@ This paper proves zero-detection and arithmetic-realization theorems for the Rie
 
 ## November 2026 addendum and Lean verification
 
-The October preprint proved that an off-line zero forces growth of the fixed-band Möbius energy. It left the matching upper bound open. In November, Alpöge and Claude released their proof of RH. Their argument supplies the prime-power estimate used in the addendum. [Author’s announcement](https://alpo.ge/remark.pdf) · [Rubinstein’s full exposition, v2](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf)
+The October preprint proved that an off-line zero forces growth of the fixed-band Möbius energy. It left the matching upper bound open. In November, Alpöge and Claude released their proof of RH. Their argument supplies the prime-power estimate used in the addendum. [Author’s announcement](https://alpo.ge/remark.pdf) · [Rubinstein’s full exposition, v2](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf) · [Rubinstein’s 61-page outline of the shortened proof](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf) · [Banks, expository account (arXiv:2612.09198)](https://arxiv.org/abs/2612.09198)
 
 The 24 November addendum transfers that external estimate to the October observable without assuming RH. Fix $0<a<b<1/2$. If the smoothed prime-power sum satisfies $G(x)\le x^{1/2+a}$ throughout $[Z,Z^{3/2}]$ for arbitrarily large $Z$, then the fixed-band energy satisfies $\mathcal E_h(Y)\ll_{a,b,q,H,h}Y^{2b}$ for **every** $Y\ge2$. Applying this at arbitrarily small exponents gives the subpolynomial upper bound required by the October detector. [Addendum PDF](paper/addendum.pdf) · [LaTeX source](paper/addendum.tex)
 
-Lean 4.33.1 checks the Mellin identity for the finite Möbius sum and the endpoint energy bound under weighted square integrability. The full implication from the prime-power estimate to the energy bound still awaits formal verification, including the identification of the inverse transform with the projected source on the shifted line. [Lean declarations, hypotheses and build instructions](lean/README.md)
+Lean 4.33.1 checks the Mellin identity for the finite Möbius sum, the vertical growth of 1/ζ from a zero-free half-plane, and the assembled transfer `energy_le_of_zeroFree`. Two analytic inputs of that transfer are still hypotheses: the theta multiplier identity behind (FB2)–(FB3) and the contour shift for the concrete source. The zero-free half-plane is the imported Alpöge–Claude input. [Lean declarations, hypotheses and build instructions](lean/README.md)
+
+## Short account
+
+[`paper/short.tex`](paper/short.tex) condenses the fixed-band route into a short note: the setup, the Mellin identity, the detection theorem (FB6), the transfer from the addendum and the Lean status. It states which part is imported from Alpöge–Claude.
 
 ## Principal results
 
