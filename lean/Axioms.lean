@@ -6,6 +6,7 @@ import Reciprocal
 import DiskInterpolation
 import ContourShift
 import Subpower
+import VerticalGrowth
 
 #print axioms ExactZeroDetection.vertical_square_integrable
 #print axioms ExactZeroDetection.energy_le_of_weighted
@@ -21,3 +22,9 @@ import Subpower
 #print axioms ExactZeroDetection.mellin_mobiusDilations
 #print axioms ExactZeroDetection.mobiusDilations_windowSeed_eq
 #print axioms ExactZeroDetection.mellin_mobiusWindow
+
+#print axioms ExactZeroDetection.exists_log_on_ball
+#print axioms ExactZeroDetection.norm_riemannZeta_le
+#print axioms ExactZeroDetection.norm_inv_riemannZeta_le
+#print axioms ExactZeroDetection.reciprocal_bound_at_height
+#print axioms ExactZeroDetection.reciprocalZeta_vertical_growth
