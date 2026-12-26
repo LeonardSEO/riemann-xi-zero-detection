@@ -9,6 +9,8 @@ import Subpower
 import VerticalGrowth
 import ZetaStrip
 import EndToEnd
+import ContourSource
+import EndToEndShift
 import PolyaKernel
 
 #print axioms ExactZeroDetection.vertical_square_integrable
@@ -43,3 +45,6 @@ import PolyaKernel
 #print axioms ExactZeroDetection.integral_polyaPhi_exp
 #print axioms ExactZeroDetection.riemannXi_eq
 #print axioms ExactZeroDetection.polya_fourier
+#print axioms ExactZeroDetection.laplaceTest_decay
+#print axioms ExactZeroDetection.shifted_eq_fourierInv
+#print axioms ExactZeroDetection.energy_le_of_zeroFree_shift
