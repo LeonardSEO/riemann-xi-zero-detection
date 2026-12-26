@@ -1,6 +1,6 @@
 name = "xi_zero_detection"
 version = "1.0.0"
-defaultTargets = ["LogBranch", "ZetaHalfPlane", "VerticalGrowth", "FixedBandEnergy", "BandKernel", "LogEnergy", "Reciprocal", "DiskInterpolation", "ContourShift", "Subpower", "MellinDilations"]
+defaultTargets = ["LogBranch", "ZetaHalfPlane", "VerticalGrowth", "ZetaStrip", "FixedBandEnergy", "BandKernel", "LogEnergy", "Reciprocal", "DiskInterpolation", "ContourShift", "Subpower", "MellinDilations"]
 
 [[require]]
 name = "mathlib"
@@ -46,3 +46,6 @@ name = "ZetaHalfPlane"
 
 [[lean_lib]]
 name = "VerticalGrowth"
+
+[[lean_lib]]
+name = "ZetaStrip"

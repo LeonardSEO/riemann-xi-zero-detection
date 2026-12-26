@@ -7,6 +7,7 @@ import DiskInterpolation
 import ContourShift
 import Subpower
 import VerticalGrowth
+import ZetaStrip
 
 #print axioms ExactZeroDetection.vertical_square_integrable
 #print axioms ExactZeroDetection.energy_le_of_weighted
@@ -28,3 +29,6 @@ import VerticalGrowth
 #print axioms ExactZeroDetection.norm_inv_riemannZeta_le
 #print axioms ExactZeroDetection.reciprocal_bound_at_height
 #print axioms ExactZeroDetection.reciprocalZeta_vertical_growth
+#print axioms ExactZeroDetection.riemannZeta_eq_fractTail
+#print axioms ExactZeroDetection.zetaStripGrowth
+#print axioms ExactZeroDetection.reciprocalZeta_vertical_growth_of_zeroFree
