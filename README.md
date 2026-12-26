@@ -18,7 +18,7 @@ Lean 4.33.1 checks the Mellin identity for the finite Möbius sum, the vertical 
 
 ## Short account
 
-[`paper/short.tex`](paper/short.tex) condenses the fixed-band route into a short note: the setup, the Mellin identity, the detection theorem (FB6), the transfer from the addendum and the Lean status. It states which part is imported from Alpöge–Claude.
+[The short note (4 pages, PDF)](paper/short.pdf) · [LaTeX source](paper/short.tex). It condenses the fixed-band route into a short note: the setup, the Mellin identity, the detection theorem (FB6), the transfer from the addendum and the Lean status. It states which part is imported from Alpöge–Claude.
 
 ## Principal results
 
