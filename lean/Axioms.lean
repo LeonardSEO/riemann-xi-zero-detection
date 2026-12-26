@@ -9,6 +9,7 @@ import Subpower
 import VerticalGrowth
 import ZetaStrip
 import EndToEnd
+import PolyaKernel
 
 #print axioms ExactZeroDetection.vertical_square_integrable
 #print axioms ExactZeroDetection.energy_le_of_weighted
@@ -35,3 +36,10 @@ import EndToEnd
 #print axioms ExactZeroDetection.reciprocalZeta_vertical_growth_of_zeroFree
 #print axioms ExactZeroDetection.norm_boundaryDatum_le
 #print axioms ExactZeroDetection.energy_le_of_zeroFree
+#print axioms ExactZeroDetection.completedRiemannZeta₀_eq_thetaF
+#print axioms ExactZeroDetection.thetaF_neg
+#print axioms ExactZeroDetection.tsum_thetaG'_zero
+#print axioms ExactZeroDetection.term_ibp
+#print axioms ExactZeroDetection.integral_polyaPhi_exp
+#print axioms ExactZeroDetection.riemannXi_eq
+#print axioms ExactZeroDetection.polya_fourier

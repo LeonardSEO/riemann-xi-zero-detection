@@ -282,4 +282,176 @@ theorem term_ibp (n : ℕ) (c : ℂ) :
   rw [hsplit, ibp1, ibp2]
   ring
 
+/-! ### Summing over `n` -/
+
+theorem summable_expA : Summable fun n => Real.exp (-thetaA n) :=
+  (HurwitzKernelBounds.summable_f_nat 0 1 one_pos).congr fun n => by
+    simp only [HurwitzKernelBounds.f_nat, pow_zero, one_mul, mul_one, thetaA, neg_mul]
+
+theorem summable_coef :
+    Summable fun n => (6 * thetaA n + 4 * thetaA n ^ 2) * Real.exp (-thetaA n) :=
+  (((HurwitzKernelBounds.summable_f_nat 2 1 one_pos).mul_left (6 * π)).add
+    ((HurwitzKernelBounds.summable_f_nat 4 1 one_pos).mul_left (4 * π ^ 2))).congr fun n => by
+    simp only [HurwitzKernelBounds.f_nat, mul_one, thetaA, neg_mul]
+    ring
+
+theorem summable_aexpA : Summable fun n => thetaA n * Real.exp (-thetaA n) :=
+  ((HurwitzKernelBounds.summable_f_nat 2 1 one_pos).mul_left π).congr fun n => by
+    simp only [HurwitzKernelBounds.f_nat, mul_one, thetaA, neg_mul]
+    ring
+
+theorem thetaG_zero (n : ℕ) : thetaG n 0 = Real.exp (-thetaA n) := by simp [thetaG]
+
+theorem thetaG'_zero (n : ℕ) :
+    thetaG' n 0 = 1/2 * Real.exp (-thetaA n) - 2 * (thetaA n * Real.exp (-thetaA n)) := by
+  simp only [thetaG', thetaG_zero, mul_zero, Real.exp_zero, mul_one]; ring
+
+theorem hasSum_thetaG'_zero : HasSum (fun n => thetaG' n 0) (-1/4) := by
+  have hs : Summable fun n => thetaG' n 0 :=
+    ((summable_expA.mul_left (1/2)).sub (summable_aexpA.mul_left 2)).congr fun n =>
+      (thetaG'_zero n).symm
+  simpa [tsum_thetaG'_zero] using hs.hasSum
+
+theorem hasSum_thetaG_zero : HasSum (fun n => thetaG n 0) (thetaF 0) := by
+  rw [thetaF_eq_tsum]; exact (summable_thetaG 0).hasSum
+
+/-- The constant `∑ (6a_n + 4a_n²) e^{-a_n}`. -/
+noncomputable def coefS : ℝ := ∑' n, (6 * thetaA n + 4 * thetaA n ^ 2) * Real.exp (-thetaA n)
+
+theorem domB_eq (n : ℕ) (M u : ℝ) : domB n M u =
+    Real.exp (-thetaA n) * (Real.exp (M ^ 2 / (4 * π)) * Real.exp (-π * u ^ 2)) := by
+  rw [domB]; ring
+
+theorem summable_phiN {u : ℝ} (hu : 0 ≤ u) : Summable fun n => phiN n u := by
+  refine Summable.of_norm_bounded (summable_coef.mul_right
+    (Real.exp ((‖(0 : ℂ)‖ + 9/2) ^ 2 / (4 * π)) * Real.exp (-π * u ^ 2))) fun n => ?_
+  have := norm_le_phi n 0 hu
+  simp only [zero_mul, Complex.exp_zero, one_mul, Complex.norm_real] at this
+  refine this.trans (le_of_eq ?_)
+  rw [domB_eq]; ring
+
+theorem hasSum_phi_point (c : ℂ) {u : ℝ} (hu : 0 ≤ u) :
+    HasSum (fun n => cexp (c * u) * (phiN n u : ℂ)) (cexp (c * u) * (polyaPhi u : ℂ)) := by
+  have h := (hasSum_ofReal.mpr (summable_phiN hu).hasSum).mul_left (cexp (c * u))
+  simpa [polyaPhi, abs_of_nonneg hu] using h
+
+theorem norm_polya_le (c : ℂ) {u : ℝ} (hu : 0 ≤ u) :
+    ‖cexp (c * u) * (polyaPhi u : ℂ)‖ ≤
+      coefS * (Real.exp ((‖c‖ + 9/2) ^ 2 / (4 * π)) * Real.exp (-π * u ^ 2)) :=
+  (hasSum_phi_point c hu).norm_le_of_bounded
+    (summable_coef.hasSum.mul_right _) fun n =>
+      (norm_le_phi n c hu).trans (le_of_eq (by rw [domB_eq]; ring))
+
+theorem hasSum_J (c : ℂ) :
+    HasSum (fun n => ∫ u in Ioi (0 : ℝ), cexp (c * u) * (thetaG n u : ℂ))
+      (∫ u in Ioi (0 : ℝ), cexp (c * u) * (thetaF u : ℂ)) := by
+  set M := ‖c‖ + 9/2
+  refine hasSum_integral_of_dominated_convergence (fun n u => domB n M u)
+    (fun n => ((continuous_cexp_mul c).mul
+      (continuous_ofReal.comp (continuous_thetaG n))).aestronglyMeasurable)
+    (fun n => ?_) (ae_of_all _ fun u => ?_) ?_ ?_
+  · filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu
+    exact norm_le_g n c (le_of_lt hu)
+  · exact (summable_expA.mul_right _).congr fun n => (domB_eq n M u).symm
+  · have : (fun u => ∑' n, domB n M u) =
+        fun u => (∑' n, Real.exp (-thetaA n)) * (Real.exp (M ^ 2 / (4 * π)) *
+          Real.exp (-π * u ^ 2)) := by
+      funext u; simp_rw [domB_eq]; exact tsum_mul_right
+    rw [this]
+    exact ((integrable_gauss.const_mul _).const_mul _).restrict
+  · refine ae_of_all _ fun u => ?_
+    have h := (hasSum_ofReal.mpr (summable_thetaG u).hasSum).mul_left (cexp (c * u))
+    simpa [← thetaF_eq_tsum] using h
+
+theorem hasSum_K (c : ℂ) :
+    HasSum (fun n => ∫ u in Ioi (0 : ℝ), cexp (c * u) * (phiN n u : ℂ))
+      (∫ u in Ioi (0 : ℝ), cexp (c * u) * (polyaPhi u : ℂ)) := by
+  set M := ‖c‖ + 9/2
+  refine hasSum_integral_of_dominated_convergence
+    (fun n u => (6 * thetaA n + 4 * thetaA n ^ 2) * domB n M u)
+    (fun n => ((continuous_cexp_mul c).mul
+      (continuous_ofReal.comp (continuous_phiN n))).aestronglyMeasurable)
+    (fun n => ?_) (ae_of_all _ fun u => ?_) ?_ ?_
+  · filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu
+    exact norm_le_phi n c (le_of_lt hu)
+  · exact (summable_coef.mul_right (Real.exp (M ^ 2 / (4 * π)) * Real.exp (-π * u ^ 2))).congr
+      fun n => by rw [domB_eq]; ring
+  · have : (fun u => ∑' n, (6 * thetaA n + 4 * thetaA n ^ 2) * domB n M u) =
+        fun u => coefS * (Real.exp (M ^ 2 / (4 * π)) * Real.exp (-π * u ^ 2)) := by
+      funext u
+      rw [coefS, ← tsum_mul_right]
+      exact tsum_congr fun n => by rw [domB_eq]; ring
+    rw [this]
+    exact ((integrable_gauss.const_mul _).const_mul _).restrict
+  · filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu
+    exact hasSum_phi_point c (le_of_lt hu)
+
+/-- The half-line transform `∫₀^∞ Φ(u) e^{cu} du = 1/4 + c f(0) + (c² - 1/4) J(c)`. -/
+theorem integral_polyaPhi_exp (c : ℂ) :
+    ∫ u in Ioi (0 : ℝ), cexp (c * u) * (polyaPhi u : ℂ) =
+      1/4 + c * thetaF 0 + (c ^ 2 - 1/4) * ∫ u in Ioi (0 : ℝ), cexp (c * u) * (thetaF u : ℂ) := by
+  have h := (((hasSum_ofReal.mpr hasSum_thetaG'_zero).neg).add
+    ((hasSum_ofReal.mpr hasSum_thetaG_zero).mul_left c)).add ((hasSum_J c).mul_left (c ^ 2 - 1/4))
+  have hK := hasSum_K c
+  rw [funext fun n => term_ibp n c] at hK
+  rw [hK.unique h]
+  push_cast
+  ring
+
+/-! ### The whole line -/
+
+theorem polyaPhi_neg (u : ℝ) : polyaPhi (-u) = polyaPhi u := by simp [polyaPhi]
+
+theorem continuous_polyaPhi : Continuous polyaPhi := by
+  refine continuous_tsum (fun n => (continuous_phiN n).comp continuous_abs)
+    (summable_coef.mul_right (Real.exp ((‖(0 : ℂ)‖ + 9/2) ^ 2 / (4 * π)))) fun n u => ?_
+  have := norm_le_phi n 0 (abs_nonneg u)
+  simp only [zero_mul, Complex.exp_zero, one_mul, Complex.norm_real] at this
+  refine this.trans ?_
+  rw [domB_eq, ← mul_assoc, mul_assoc _ (Real.exp (-thetaA n))]
+  have hg : Real.exp (-π * |u| ^ 2) ≤ 1 :=
+    Real.exp_le_one_iff.mpr (by nlinarith [Real.pi_pos, sq_nonneg |u|])
+  have hc : 0 ≤ (6 * thetaA n + 4 * thetaA n ^ 2) * Real.exp (-thetaA n) := by
+    have := thetaA_pos n; positivity
+  calc
+    _ = (6 * thetaA n + 4 * thetaA n ^ 2) * Real.exp (-thetaA n) *
+          (Real.exp ((‖(0 : ℂ)‖ + 9/2) ^ 2 / (4 * π)) * Real.exp (-π * |u| ^ 2)) := by ring
+    _ ≤ (6 * thetaA n + 4 * thetaA n ^ 2) * Real.exp (-thetaA n) *
+          (Real.exp ((‖(0 : ℂ)‖ + 9/2) ^ 2 / (4 * π)) * 1) := by gcongr
+    _ = _ := by ring
+
+theorem integrable_polya (c : ℂ) : Integrable fun u : ℝ => cexp (c * u) * (polyaPhi u : ℂ) := by
+  refine (integrable_gauss.const_mul
+    (coefS * Real.exp ((‖c‖ + 9/2) ^ 2 / (4 * π)))).mono'
+    ((continuous_cexp_mul c).mul (continuous_ofReal.comp continuous_polyaPhi)).aestronglyMeasurable
+    (ae_of_all _ fun u => ?_)
+  rcases le_or_gt 0 u with hu | hu
+  · exact (norm_polya_le c hu).trans (le_of_eq (by ring))
+  · have h := norm_polya_le (-c) (le_of_lt (neg_pos.mpr hu))
+    rw [norm_neg, polyaPhi_neg, neg_sq] at h
+    have e : cexp (-c * ((-u : ℝ) : ℂ)) = cexp (c * u) := by push_cast; ring_nf
+    rw [e] at h
+    exact h.trans (le_of_eq (by ring))
+
+/-- **Pólya's identity.** For every complex `z`,
+`∫_ℝ Φ(u) e^{izu} du = Ξ(z) = ξ(1/2 + iz)`. -/
+theorem polya_fourier (z : ℂ) :
+    ∫ u : ℝ, (polyaPhi u : ℂ) * cexp (I * z * u) = riemannXi (1/2 + I * z) := by
+  have hF := integrable_polya (I * z)
+  have hcomm : (fun u : ℝ => (polyaPhi u : ℂ) * cexp (I * z * u)) =
+      fun u : ℝ => cexp (I * z * u) * (polyaPhi u : ℂ) := funext fun u => mul_comm _ _
+  have hl : ∫ x in Iic (0 : ℝ), cexp (I * z * x) * (polyaPhi x : ℂ) =
+      ∫ x in Ioi (0 : ℝ), cexp (I * z * ((-x : ℝ) : ℂ)) * (polyaPhi (-x) : ℂ) := by
+    have := integral_comp_neg_Ioi 0 (fun x : ℝ => cexp (I * z * x) * (polyaPhi x : ℂ))
+    rw [neg_zero] at this
+    exact this.symm
+  rw [hcomm, ← intervalIntegral.integral_Iic_add_Ioi hF.integrableOn hF.integrableOn, hl]
+  have hneg : ∫ x in Ioi (0 : ℝ), cexp (I * z * ((-x : ℝ) : ℂ)) * (polyaPhi (-x) : ℂ) =
+      ∫ x in Ioi (0 : ℝ), cexp ((-(I * z)) * x) * (polyaPhi x : ℂ) := by
+    refine setIntegral_congr_fun measurableSet_Ioi fun x _ => ?_
+    rw [polyaPhi_neg]; push_cast; ring_nf
+  rw [hneg, integral_polyaPhi_exp, integral_polyaPhi_exp, riemannXi,
+    completedRiemannZeta₀_eq_thetaF]
+  ring
+
 end ExactZeroDetection
