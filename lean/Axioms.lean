@@ -8,6 +8,7 @@ import ContourShift
 import Subpower
 import VerticalGrowth
 import ZetaStrip
+import EndToEnd
 
 #print axioms ExactZeroDetection.vertical_square_integrable
 #print axioms ExactZeroDetection.energy_le_of_weighted
@@ -32,3 +33,5 @@ import ZetaStrip
 #print axioms ExactZeroDetection.riemannZeta_eq_fractTail
 #print axioms ExactZeroDetection.zetaStripGrowth
 #print axioms ExactZeroDetection.reciprocalZeta_vertical_growth_of_zeroFree
+#print axioms ExactZeroDetection.norm_boundaryDatum_le
+#print axioms ExactZeroDetection.energy_le_of_zeroFree
