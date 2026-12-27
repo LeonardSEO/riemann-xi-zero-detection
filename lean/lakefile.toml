@@ -1,6 +1,6 @@
 name = "xi_zero_detection"
 version = "1.0.0"
-defaultTargets = ["LogBranch", "ZetaHalfPlane", "VerticalGrowth", "ZetaStrip", "EndToEnd", "ContourSource", "EndToEndShift", "ThetaMellin", "ThetaKernel", "PolyaKernel", "FixedBandEnergy", "BandKernel", "LogEnergy", "Reciprocal", "DiskInterpolation", "ContourShift", "Subpower", "MellinDilations"]
+defaultTargets = ["LogBranch", "ZetaHalfPlane", "VerticalGrowth", "ZetaStrip", "EndToEnd", "ContourSource", "EndToEndShift", "ThetaMellin", "ThetaKernel", "PolyaKernel", "ThetaConvolution", "FixedBandEnergy", "BandKernel", "LogEnergy", "Reciprocal", "DiskInterpolation", "ContourShift", "Subpower", "MellinDilations"]
 
 [[require]]
 name = "mathlib"
@@ -67,3 +67,6 @@ name = "ContourSource"
 
 [[lean_lib]]
 name = "EndToEndShift"
+
+[[lean_lib]]
+name = "ThetaConvolution"

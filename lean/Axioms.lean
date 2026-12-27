@@ -12,6 +12,7 @@ import EndToEnd
 import ContourSource
 import EndToEndShift
 import PolyaKernel
+import ThetaConvolution
 
 #print axioms ExactZeroDetection.vertical_square_integrable
 #print axioms ExactZeroDetection.energy_le_of_weighted
@@ -48,3 +49,7 @@ import PolyaKernel
 #print axioms ExactZeroDetection.laplaceTest_decay
 #print axioms ExactZeroDetection.shifted_eq_fourierInv
 #print axioms ExactZeroDetection.energy_le_of_zeroFree_shift
+#print axioms ExactZeroDetection.fourier_phiW
+#print axioms ExactZeroDetection.weightE_thetaConv
+#print axioms ExactZeroDetection.fourier_weightE_thetaConv
+#print axioms ExactZeroDetection.fourier_weightE_numer
